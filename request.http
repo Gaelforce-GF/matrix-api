@@ -1,0 +1,24 @@
+@baseUrl = http://127.0.0.1:8000
+
+### 1. Login
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "user1",
+  "password": "pass123"
+}
+
+### 2. Multiplicación de matrices
+POST {{baseUrl}}/multiplica
+Content-Type: application/json
+Authorization: Bearer REEMPLAZAR_TOKEN
+
+{
+  "matrix_a": [[1, 2], [3, 4]],
+  "matrix_b": [[5, 6], [7, 8]]
+}
+
+### 3. Credenciales
+GET {{baseUrl}}/credenciales
+Authorization: Bearer REEMPLAZAR_TOKEN
