@@ -17,10 +17,10 @@ class MatrixRequest(BaseModel):
     @classmethod
     def validate_matrix(cls, v):
         if not v or not all(isinstance(row, list) for row in v):
-            raise ValueError("La matriz debe ser una lista bidimensional")
+            raise ValueError("Matriz invalida")
         cols = len(v[0])
         if any(len(row) != cols for row in v):
-            raise ValueError("Cada fila de la matriz debe tener la misma longitud")
+            raise ValueError("Filas de distinta longitud")
         return v
 
 class MatrixResponse(BaseModel):

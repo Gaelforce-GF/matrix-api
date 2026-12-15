@@ -1,7 +1,6 @@
-@baseUrl = https://matrix-api-ibc2.onrender.com
+@host = https://matrix-api-ibc2.onrender.com
 
-### 1. Login usuario 1
-POST {{baseUrl}}/login
+POST {{host}}/login
 Content-Type: application/json
 
 {
@@ -9,25 +8,18 @@ Content-Type: application/json
   "password": "pass123"
 }
 
-### 2. Login usuario 2
-POST {{baseUrl}}/login
-Content-Type: application/json
+###
 
-{
-  "username": "user2",
-  "password": "pass456"
-}
-
-### 3. Multiplicación de matrices (pegar token del login arriba)
-POST {{baseUrl}}/multiplica
+POST {{host}}/multiplica
 Content-Type: application/json
-Authorization: Bearer PEGAR_TOKEN_AQUI
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMSIsImV4cCI6MTc5NzIzNTczN30.OXSCWXzfTar6EmXF_UoK1K8ZagV9Va9AAugrXMqIg5o
 
 {
   "matrix_a": [[1, 2], [3, 4]],
   "matrix_b": [[5, 6], [7, 8]]
 }
 
-### 4. Credenciales del usuario autenticado (pegar token del login arriba)
-GET {{baseUrl}}/credenciales
-Authorization: Bearer PEGAR_TOKEN_AQUI
+###
+
+GET {{host}}/credenciales
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyMSIsImV4cCI6MTc5NzIzNTczN30.OXSCWXzfTar6EmXF_UoK1K8ZagV9Va9AAugrXMqIg5o
